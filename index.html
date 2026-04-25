@@ -1,44 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <title>Password Strength Analyzer</title>
-    <style>
-  body {
-    font-family: Arial, sans-serif;
-    max-width: 400px;
-    margin: 50px auto;
-    padding: 20px;
-  }
-
-  input {
-    width: 100%;
-    padding: 10px;
-    font-size: 16px;
-    margin-bottom: 15px;
-    box-sizing: border-box;
-  }
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
 
     #strengthBar {
-        height: 10px;
-        width: 0%;
-        border-radius: 5px;
-        transition: width 0.4s, background 0.4s;
-        margin-bottom: 10px;
+      height: 10px;
+      width: 0%;
+      border-radius: 5px;
+      transition: width 0.4s, background 0.4s;
+      margin-bottom: 10px;
     }
-    </style>
+    button {
+      padding: 8px 16px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    #generatedPassword {
+      font-weight: bold;
+      color: green;
+    }
+  </style>
 </head>
 <body>
   <h1>Password Strength Analyzer</h1>
-
+  <div style="position: relative;">
   <input type="password" id="pwInput" placeholder="Enter your password" />
-      <div id="strengthBar"></div>
-
+  <span id="eyeIcon" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+    <svg id="eyeSvg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </span>
+  </div> 
+  <div id="strengthBar"></div>
   <p id="result">Strength will appear here</p>
   <ul id="suggestions"></ul>
-  <button id="aiBtn">Get AI Suggestions</button>
-  <p id="aiResult"></p>
-
+  <button id="generateBtn">Generate Strong Password</button>
+  <p id="generatedPassword"></p>
+  <button id="copyBtn" style="display:none;">Copy Password</button>
   <script src="script.js"></script>
 </body>
 </html>
