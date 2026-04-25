@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <title>Password Strength Analyzer</title>
+    <style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+  }
+
+    #strengthBar {
+        height: 10px;
+        width: 0%;
+        border-radius: 5px;
+        transition: width 0.4s, background 0.4s;
+        margin-bottom: 10px;
+    }
+    </style>
+</head>
+<body>
+  <h1>Password Strength Analyzer</h1>
+
+  <input type="password" id="pwInput" placeholder="Enter your password" />
+      <div id="strengthBar"></div>
+
+  <p id="result">Strength will appear here</p>
+  <ul id="suggestions"></ul>
+  <button id="aiBtn">Get AI Suggestions</button>
+  <p id="aiResult"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
